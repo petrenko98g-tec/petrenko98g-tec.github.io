@@ -482,7 +482,9 @@
     var ORIG_CENTER = sw.params.centeredSlides;
     function fit() {
       var w = window.innerWidth;
-      var want = w >= 1024 ? 4 : ORIG;
+      // below 700px one card and a sliver of the next (as on a 390px phone): the module's
+      // own pick of three per view on 450–700px phones left cards 130px wide
+      var want = w >= 1024 ? 4 : w < 700 ? 1.1 : ORIG;
       var center = w < 700 ? false : ORIG_CENTER;
       if (sw.params.slidesPerView !== want || sw.params.centeredSlides !== center) {
         var at = sw.realIndex;
